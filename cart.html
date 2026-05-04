@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-COMMERCE WEBSITE</title>
+    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"  />
+    
+</head>
+<body>
+    <section id="header">
+        <a href="#"><img src="1x/Asset 5.png" class="logo" style="width: 90px; height: 75px; margin-left: 20px; padding: 10px" alt=""></a>
+        <div>
+            <ul id="navbar">
+                <li><a  href="ecom.html">Home</a></li>
+                <li><a  href="shop.html">Shop</a></li>
+                <li><a  href="blog.html">Blog</a></li>
+                <li><a  href="about.html">About</a></li>
+                <li><a  href="contact.html">Contact</a></li>
+                <li id="lg-bag"><a class="active" href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+                <a href="#" id="close"><i class="fa-solid fa-arrow-left"></i></a>
+
+            </ul>
+        </div>
+        <div id="mobile">
+        <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+       
+
+    </section>
+    <section id="page-header" class="about-header">
+       
+        <h2>#Let's_talk </h1>
+        <p>LEAVE A MESSAGE, We love to hear from you!</p>
+        
+    </section>
+    <section id="cart" class="section-p1"> 
+        <table width="100%">
+            <thead>
+                <tr>
+                    <td>Remove</td>
+                    <td>Image</td>
+                    <td>Product</td>
+                    <td>Price</td>
+                    <td>Quantity</td>
+                    <td>Subtotal</td>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Cart items populated by JavaScript -->
+            </tbody>
+        </table>
+    </section>
+    <section id="cart-add" class="section-p1">
+        <div id="coupon">
+            <h3>Apply Coupon</h3>
+            <div>
+        
+        <input type="text" id="coupon-input" placeholder="Enter Your Coupon">
+        <button class="normal" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div id="coupon-message" style="margin-top: 10px; display: none; padding: 10px; border-radius: 4px; font-size: 14px;"></div>
+        </div>
+        <div id="subtotal">
+            <h3>Cart Tools</h3>
+            <table>
+                <tr>
+                    <td>cart Subtotal</td>
+                    <td id="subtotal-amount">Ushs 150000</td>
+                </tr>
+                <tr id="discount-row" style="display: none;">
+                    <td>Discount</td>
+                    <td id="discount-amount">-Ushs 0</td>
+                </tr>
+                <tr>
+                    <td>Shipping</td>
+                    <td>free</td>
+                </tr>
+                <tr>
+                    <td><strong>Total</strong></td>
+                    <td><strong id="total-amount">Ushs 150000</strong></td>
+                </tr>
+            </table>
+            <button class="normal" onclick="openCheckout()">Proceed to Checkout</button>
+        </div>
+
+    </section>
+
+    <!-- SUCCESS MESSAGE MODAL -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-modal-content">
+            <button class="close-modal" onclick="closeSuccessModal()" style="position: absolute; top: 10px; right: 10px; z-index: 10001;">&times;</button>
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Payment Successful!</h2>
+            <p class="success-message">Your payment has been processed successfully.</p>
+            <div class="order-details">
+                <p><strong>Order ID:</strong> <span id="success-order-id">ORD-123456</span></p>
+                <p><strong>Amount:</strong> <span id="success-amount">Ushs 0</span></p>
+                <p><strong>Email:</strong> <span id="success-email">user@example.com</span></p>
+            </div>
+            <p class="confirmation-text">A confirmation email will be sent to your email address shortly.</p>
+            <button class="normal" onclick="closeSuccessModal()" style="background-color: #088178; color: white; width: 100%; margin-top: 20px;">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="close-modal" onclick="closeCheckout()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form">
+                    <h4>Billing Information</h4>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <input type="text" placeholder="Address" required>
+                    <input type="text" placeholder="City" required>
+                    <input type="text" placeholder="Zip Code" required>
+                    
+                    <h4 style="margin-top: 20px;">Payment Method</h4>
+                    <select id="payment-method" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="mobile-money">Mobile Money (MTN/Airtel)</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                    
+                    <!-- Card Payment Section -->
+                    <div id="card-payment" style="display: none; margin-top: 15px;">
+                        <h4>Card Details</h4>
+                        <input type="text" id="card-name" placeholder="Cardholder Name" maxlength="50">
+                        <input type="text" id="card-number" placeholder="Card Number (16 digits)" maxlength="16" pattern="\d{16}">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" style="flex: 1;">
+                            <input type="text" id="card-cvv" placeholder="CVV" maxlength="3" pattern="\d{3}" style="flex: 1;">
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Money Section -->
+                    <div id="mobile-money" style="display: none; margin-top: 15px;">
+                        <h4>Mobile Money Details</h4>
+                        <select id="mobile-provider">
+                            <option value="">Select Provider</option>
+                            <option value="mtn">MTN Mobile Money</option>
+                            <option value="airtel">Airtel Money</option>
+                        </select>
+                        <input type="tel" id="mobile-number" placeholder="Phone Number" pattern="\d{10,13}">
+                    </div>
+                    
+                    <!-- Bank Transfer Section -->
+                    <div id="bank-transfer" style="display: none; margin-top: 15px;">
+                        <h4>Bank Transfer Details</h4>
+                        <p><strong>Bank Name:</strong> Sleeplo Beddings Account</p>
+                        <p><strong>Account Number:</strong> 1234567890</p>
+                        <p><strong>Bank Code:</strong> 123</p>
+                        <p style="color: #088178; font-weight: 600;">Please complete the transfer and confirm below.</p>
+                        <label style="margin-top: 10px;">
+                            <input type="checkbox" required> I have completed the bank transfer
+                        </label>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #cce7d0;">
+                        <p><strong>Order Total:</strong> <span id="order-total">Ushs 500,000</span></p>
+                        <button type="submit" class="normal" onclick="openSuccessModal()" style="background-color: #088178; color: white; width: 100%; margin-top: 10px;">Complete Payment</button>
+                        <button type="button" class="normal" onclick="closeSuccessModal()" style="width: 100%; margin-top: 8px; background-color: #ddd; color: #000;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- CHATBOT WIDGET -->
+<div id="chatbot">
+  <div id="chatbot-button" class="chatbot-icon">
+     <span class="sparkle sparkle1"></span>
+  <span class="sparkle sparkle2"></span>
+  <span class="sparkle sparkle3"></span>
+  <i class="fa-regular fa-comment"></i></div>
+
+  <div id="chat-window">
+    <div id="chat-header">
+      <span>Shop Assistant</span>
+      <div id="close-chat"><i class="fa-solid fa-circle-xmark"></i></div>
+    </div>
+
+    <div id="chat-body"></div>
+
+    <div id="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask me anything..." />
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+</div>
+
+    
+   
+    <footer class="section-p1">
+    <div class="col">
+        <img class="logo" src="" alt="">
+        <h4>Contact</h4>
+        <p><strong>Address:</strong>Mini price Room number BL 3 05 Ben Kiwanuka street</p>
+        <p><strong>Hours:</strong> 7:00 - 20:00, Mon - sun</p>
+        <p><strong>Phone:</strong>+256 747-542-450</p>
+        <div class="follow">
+            <h4>Follow us</h4>
+            <div class="icon">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-pinterest-p"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+            <div class="copyright">
+        <p>&COPY; 2025, Sleeplo Beddings Ug </p>
+    </div>
+        </div>
+    </div>
+    <div class="col">
+        <h4>About</h4>
+        <a href="#">About us</a>
+        <a href="#">Delivery Information</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Contact Us</a>
+    </div>
+    <div class="col">
+        <h4>My Account</h4>
+        <a href="#">sign In</a>
+        <a href="#">View Cart</a>
+        <a href="#">My Wishlist</a>
+        <a href="#">Track my Order</a>
+        <a href="#">help</a>
+    </div>
+    <div class="col install">
+        <h4>Install App</h4>
+        <p>From App Store or Google Play</p>
+        <div class="row">
+            <img src="app.jpg" alt="">
+            <img src="play.jpg" alt="">
+        </div>
+         <p>Secured payment Gateways</p>
+         <img src="pay.png" alt="">
+    </div>
+    
+
+</footer>
+<script>
+(() => {
+    const chatBtn = document.getElementById("chatbot-button");
+    const chatWindow = document.getElementById("chat-window");
+    const closeChat = document.getElementById("close-chat");
+    const chatBody = document.getElementById("chat-body");
+    const sendBtn = document.getElementById("send-btn");
+    const chatInput = document.getElementById("chat-input");
+
+    if (!chatBtn || !chatWindow || !chatBody || !sendBtn || !chatInput) return;
+
+    // make chat-body accessible to screen readers
+    chatBody.setAttribute('role', 'log');
+    chatBody.setAttribute('aria-live', 'polite');
+
+    const STORAGE_KEY = 'chat_history_contact';
+
+    function saveHistory(messages) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); } catch (e) {}
+    }
+
+    function loadHistory() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+    }
+
+    function renderHistory() {
+        const history = loadHistory();
+        chatBody.innerHTML = '';
+        history.forEach(m => addMessage(m.text, m.sender, false));
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function pushMessage(text, sender) {
+        const history = loadHistory();
+        history.push({ text, sender, time: Date.now() });
+        saveHistory(history);
+    }
+
+    function addMessage(text, sender = 'bot', save = true) {
+        const msg = document.createElement('div');
+        msg.className = `message ${sender}`;
+        msg.textContent = text;
+        msg.setAttribute('data-sender', sender);
+        if (sender === 'bot') msg.setAttribute('aria-label', 'Message from assistant');
+        if (sender === 'user') msg.setAttribute('aria-label', 'Your message');
+        chatBody.appendChild(msg);
+        chatBody.scrollTop = chatBody.scrollHeight;
+        if (save) pushMessage(text, sender);
+    }
+
+    // typing indicator
+    function showTyping() {
+        const t = document.createElement('div');
+        t.className = 'message bot typing';
+        t.textContent = '...';
+        t.setAttribute('aria-hidden', 'true');
+        chatBody.appendChild(t);
+        chatBody.scrollTop = chatBody.scrollHeight;
+        return t;
+    }
+
+    function botReply(userText) {
+        const text = userText.toLowerCase();
+        // simple keyword-based responses
+        if (/price|cost|how much|price of|pricing/.test(text)) {
+            return 'Our prices vary by product and size. Which product are you interested in?';
+        }
+        if (/hello|hi|hey/.test(text)) {
+            return 'Hi there! I can help with products, delivery, and orders.';
+        }
+        if (/delivery|ship|shipping/.test(text)) {
+            return 'We usually deliver within 1–3 business days for local orders.';
+        }
+        if (/hours|open|close|time/.test(text)) {
+            return 'We are open Monday–Saturday, 7:00–20:00.';
+        }
+        if (/location|address|where/.test(text)) {
+            return 'Our main branch is on Ben Kiwanuka Street in Kampala.';
+        }
+        if (/return|refund|exchange/.test(text)) {
+            return 'We accept returns within 14 days with receipt. Contact support for details.';
+        }
+        if (/help|support|agent/.test(text)) {
+            return 'I can connect you with a support agent — please share your phone or email.';
+        }
+        return "I can help with product prices, delivery, store hours, and returns. Could you rephrase?";
+    }
+
+    function openChat() {
+        chatWindow.style.display = 'flex';
+        chatBtn.setAttribute('aria-expanded', 'true');
+        chatInput.focus();
+        renderHistory();
+    }
+
+    function closeChatWindow() {
+        chatWindow.style.display = 'none';
+        chatBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    chatBtn.addEventListener('click', () => {
+        if (chatWindow.style.display === 'flex') closeChatWindow();
+        else openChat();
+    });
+
+    closeChat.addEventListener('click', () => closeChatWindow());
+
+    // send message workflow
+    async function sendMessage(text) {
+        const trimmed = String(text || '').trim();
+        if (!trimmed) return;
+        addMessage(trimmed, 'user');
+        chatInput.value = '';
+
+        const typing = showTyping();
+        // emulate thinking time
+        await new Promise(r => setTimeout(r, 600 + Math.min(1200, trimmed.length * 30)));
+        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+
+        const reply = botReply(trimmed);
+        addMessage(reply, 'bot');
+    }
+
+    sendBtn.addEventListener('click', () => sendMessage(chatInput.value));
+
+    chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            sendMessage(chatInput.value);
+        }
+    });
+
+    // close chat when clicking outside (but ignore clicks inside the chat)
+    document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!chatWindow.contains(target) && !chatBtn.contains(target)) {
+            if (chatWindow.style.display === 'flex') closeChatWindow();
+        }
+    });
+
+    // initialize (set aria)
+    chatBtn.setAttribute('role', 'button');
+    chatBtn.setAttribute('aria-label', 'Open chat assistant');
+    chatBtn.setAttribute('aria-expanded', 'false');
+
+    // preload history if any but keep window closed
+    // (we will render when user opens the chat)
+    if (!localStorage.getItem(STORAGE_KEY)) saveHistory([]);
+
+})();
+</script>
+
+<!-- Checkout Functionality -->
+<script>
+function openCheckout() {
+    const modal = document.getElementById('checkout-modal');
+    modal.style.display = 'flex';
+    modal.classList.add('active');
+}
+
+function closeCheckout() {
+    const modal = document.getElementById('checkout-modal');
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+}
+
+function openSuccessModal(orderId, amount, email) {
+    const successModal = document.getElementById('success-modal');
+    if (!successModal) {
+        console.error('Success modal not found');
+        return;
+    }
+    document.getElementById('success-order-id').textContent = orderId;
+    document.getElementById('success-amount').textContent = amount;
+    document.getElementById('success-email').textContent = email;
+    closeCheckout();
+    successModal.style.display = 'flex';
+    successModal.classList.add('active');
+    console.log('Success modal displayed');
+}
+
+function closeSuccessModal() {
+    const successModal = document.getElementById('success-modal');
+    successModal.classList.remove('active');
+    successModal.style.display = 'none';
+    closeCheckout();
+    // Clear the cart after successful payment
+    localStorage.setItem('sleeplo_cart', JSON.stringify([]));
+    // Reload the page to refresh cart display
+    setTimeout(() => window.location.href = 'cart.html', 500);
+}
+
+function showPaymentToast(message) {
+    const toast = document.createElement('div');
+    toast.className = 'payment-toast';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 10);
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+// Toggle payment method sections
+document.getElementById('payment-method').addEventListener('change', function() {
+    const paymentMethod = this.value;
+    document.getElementById('card-payment').style.display = 'none';
+    document.getElementById('mobile-money').style.display = 'none';
+    document.getElementById('bank-transfer').style.display = 'none';
+    
+    if (paymentMethod === 'card') {
+        document.getElementById('card-payment').style.display = 'block';
+    } else if (paymentMethod === 'mobile-money') {
+        document.getElementById('mobile-money').style.display = 'block';
+    } else if (paymentMethod === 'bank') {
+        document.getElementById('bank-transfer').style.display = 'block';
+    }
+});
+
+// Handle checkout form submission
+document.getElementById('checkout-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const paymentMethod = document.getElementById('payment-method').value;
+    const fullName = this.querySelector('input[placeholder="Full Name"]').value.trim();
+    const email = this.querySelector('input[placeholder="Email Address"]').value.trim();
+    const phone = this.querySelector('input[placeholder="Phone Number"]').value.trim();
+    
+    if (!fullName || !email || !phone) {
+        alert('Please fill in all required billing information.');
+        return;
+    }
+    
+    if (!paymentMethod) {
+        alert('Please select a payment method.');
+        return;
+    }
+    
+    let paymentDetails = {
+        method: paymentMethod,
+        name: fullName,
+        email: email,
+        phone: phone,
+        timestamp: new Date().toISOString()
+    };
+    
+    // Validate based on payment method
+    if (paymentMethod === 'card') {
+        const cardNumber = document.getElementById('card-number').value;
+        const expiry = document.getElementById('card-expiry').value;
+        const cvv = document.getElementById('card-cvv').value;
+        
+        if (!cardNumber || cardNumber.length !== 16 || !/^\d+$/.test(cardNumber)) {
+            alert('Please enter a valid 16-digit card number.');
+            return;
+        }
+        if (!expiry || !/^\d{2}\/\d{2}$/.test(expiry)) {
+            alert('Please enter expiry date in MM/YY format.');
+            return;
+        }
+        if (!cvv || cvv.length !== 3 || !/^\d+$/.test(cvv)) {
+            alert('Please enter a valid 3-digit CVV.');
+            return;
+        }
+        
+        paymentDetails.cardLast4 = cardNumber.slice(-4);
+    } else if (paymentMethod === 'mobile-money') {
+        const provider = document.getElementById('mobile-provider').value;
+        const mobileNumber = document.getElementById('mobile-number').value;
+        
+        if (!provider || !mobileNumber) {
+            alert('Please select a provider and enter a phone number.');
+            return;
+        }
+        
+        paymentDetails.provider = provider;
+        paymentDetails.mobileNumber = mobileNumber;
+    }
+    
+    // Simulate payment processing
+    showPaymentToast('🔄 Processing payment...');
+    processPayment(paymentDetails);
+});
+
+function processPayment(details) {
+    const submitBtn = document.querySelector('#checkout-form button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Processing...';
+    
+    // Simulate API call with delay
+    setTimeout(() => {
+        // Get current total for display
+        const totalAmount = document.getElementById('total-amount').textContent || 'Ushs 0';
+        
+        // Save order to localStorage (simulating backend)
+        const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+        const orderId = 'ORD-' + Date.now();
+        orders.push({
+            id: orderId,
+            details: details,
+            total: totalAmount,
+            status: 'completed',
+            date: new Date().toLocaleDateString()
+        });
+        localStorage.setItem('orders', JSON.stringify(orders));
+        
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        
+        // Show success modal
+        openSuccessModal(orderId, totalAmount, details.email);
+        
+        // Reset form
+        document.getElementById('checkout-form').reset();
+        document.getElementById('card-payment').style.display = 'none';
+        document.getElementById('mobile-money').style.display = 'none';
+        document.getElementById('bank-transfer').style.display = 'none';
+    }, 1500);
+}
+
+// Close modal when clicking outside
+window.addEventListener('click', function(e) {
+    const modal = document.getElementById('checkout-modal');
+    if (e.target === modal) {
+        closeCheckout();
+    }
+});
+
+// Coupon functionality
+const VALID_COUPONS = {
+    'SAVE10': { discount: 10, type: 'percentage' },      // 10% off
+    'SAVE20': { discount: 20, type: 'percentage' },      // 20% off
+    'SAVE5000': { discount: 5000, type: 'fixed' },       // 5000 Ushs off
+    'WELCOME': { discount: 15, type: 'percentage' },     // 15% off
+    'FREESHIP': { discount: 0, type: 'freeship' },       // Free shipping (not applicable here as shipping is already free)
+};
+
+let appliedCoupon = null;
+
+function applyCoupon() {
+    const input = document.getElementById('coupon-input');
+    const message = document.getElementById('coupon-message');
+    const couponCode = input.value.trim().toUpperCase();
+    
+    message.style.display = 'block';
+    
+    if (!couponCode) {
+        message.textContent = 'Please enter a coupon code.';
+        message.style.backgroundColor = '#ffe0e0';
+        message.style.color = '#c00';
+        return;
+    }
+    
+    // Check if coupon is valid
+    if (VALID_COUPONS[couponCode]) {
+        appliedCoupon = { code: couponCode, ...VALID_COUPONS[couponCode] };
+        message.textContent = '✓ Coupon "' + couponCode + '" applied successfully!';
+        message.style.backgroundColor = '#e0ffe0';
+        message.style.color = '#080';
+        input.disabled = true;
+        document.querySelector('#coupon button').disabled = true;
+        updateTotal();
+    } else {
+        appliedCoupon = null;
+        message.textContent = '✗ Coupon code "' + couponCode + '" is not valid.';
+        message.style.backgroundColor = '#ffe0e0';
+        message.style.color = '#c00';
+        updateTotal();
+    }
+}
+
+function updateTotal() {
+    // Compute subtotal from cart stored in localStorage
+    let subtotal = 0;
+    try {
+        const cart = JSON.parse(localStorage.getItem('sleeplo_cart') || '[]');
+        subtotal = cart.reduce((sum, item) => sum + (Number(item.price || 0) * Number(item.quantity || 0)), 0);
+    } catch (e) {
+        subtotal = 0;
+    }
+    const discountRow = document.getElementById('discount-row');
+    const discountAmount = document.getElementById('discount-amount');
+    const totalAmount = document.getElementById('total-amount');
+    
+    let discount = 0;
+    
+    if (appliedCoupon) {
+        if (appliedCoupon.type === 'percentage') {
+            discount = Math.floor(subtotal * (appliedCoupon.discount / 100));
+        } else if (appliedCoupon.type === 'fixed') {
+            discount = appliedCoupon.discount;
+        }
+        discountRow.style.display = 'table-row';
+        discountAmount.textContent = '-Ushs ' + discount.toLocaleString();
+    } else {
+        discountRow.style.display = 'none';
+    }
+    
+    const total = subtotal - discount;
+    totalAmount.textContent = 'Ushs ' + total.toLocaleString();
+    
+    // Update order total in checkout modal
+    const orderEl = document.getElementById('order-total');
+    if (orderEl) orderEl.textContent = 'Ushs ' + total.toLocaleString();
+    
+    // Also update displayed subtotal element if present
+    const subEl = document.getElementById('subtotal-amount');
+    if (subEl) subEl.textContent = 'Ushs ' + subtotal.toLocaleString();
+}
+
+// Allow pressing Enter to apply coupon
+document.getElementById('coupon-input').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        applyCoupon();
+    }
+});
+
+// Initialize totals on page load
+window.addEventListener('load', function() {
+    updateTotal();
+});
+
+</script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
